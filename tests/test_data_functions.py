@@ -1,8 +1,8 @@
 import unittest
 import pandas as pd
-from data_loader import load_csv
-from data_cleaning import fill_missing, drop_duplicates
-from data_validation import validate_duplicates
+from final.data_loader import load_csv
+from final.data_cleaning import fill_missing, drop_duplicates
+from final.data_validation import validate_duplicates
 
 class TestDataFunctions(unittest.TestCase):
     def setUp(self):

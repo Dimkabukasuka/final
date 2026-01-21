@@ -33,7 +33,7 @@ def train_regression(X, y):
     model = LinearRegression()
     model.fit(X, y)
     preds = model.predict(X)
-    rmse = mean_squared_error(y, preds, squared=False)
+    rmse = mean_squared_error(y, preds) ** 0.5
     return model, rmse
 
 def train_classification(X, y):
@@ -46,8 +46,14 @@ def train_classification(X, y):
         'precision': precision_score(y, preds, average='weighted', zero_division=0),
         'recall': recall_score(y, preds, average='weighted', zero_division=0),
         'f1': f1_score(y, preds, average='weighted', zero_division=0),
-        'roc_auc': roc_auc_score(y, model.predict_proba(X), multi_class='ovr') if len(set(y)) == 2 else None
+        'roc_auc': None
     }
+    # Для бинарной классификации можно добавить roc_auc
+    if len(set(y)) == 2:
+        try:
+            metrics['roc_auc'] = roc_auc_score(y, model.predict_proba(X)[:, 1])
+        except Exception:
+            metrics['roc_auc'] = None
     return model, metrics
 
 # Пример использования:

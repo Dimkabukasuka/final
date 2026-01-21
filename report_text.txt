@@ -1,0 +1,4 @@
+count mean std min 25% 50% 75% max mode id 3.0 2.0 1.0 1.0 1.5 2.0 2.5 3.0 1
+value 3.0 20.0 10.0 10.0 15.0 20.0 25.0 30.0 10:0: id 0 name 0 value
+0 dtype: int64: id int64 name object value int64 dtype: object
+
